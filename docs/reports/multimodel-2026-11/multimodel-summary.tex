@@ -1,8 +1,9 @@
 % multimodel-summary.tex -- multi-model summary of heat and cold burden under four
 % climate scenarios, 2022-2050, written November 2026.
 % Build: plain pdflatex (emacs, emacs-r container) or xelatex (bittensor-ubuntu), run
-% twice. ozreport.cls, ozcolors.sty and ozfonts.sty in this directory are symlinks to
-% ~/code/oz-templates/, and the logo is set by absolute path below, so no TEXINPUTS
+% twice. wbreport.cls and wbcolors.sty in this directory are symlinks to
+% ~/code/oz-templates/ (World Bank styled class), and the logo is set by absolute path
+% below, so no TEXINPUTS
 % setting is needed. References are typed in the thebibliography environment, so no
 % biber step is needed.
 % Tables in tex-tables/ and figures in figures/ are generated from the final summary
@@ -10,11 +11,11 @@
 % final_to_tidy.R, then make_report_tables.R and make_figures.R. Numbers quoted in the
 % prose are in output/report-multimodel-2026-11/numbers_for_prose_final.txt
 % (prose_numbers_final.R). Do not edit the tables or figures by hand.
-\documentclass[11pt]{ozreport}
+\documentclass[11pt]{wbreport}
 \usepackage{longtable}
 \usepackage{lscape}
 \usepackage{array}
-\renewcommand{\ozdocmark}{/var/home/aoz/code/oz-templates/assets/ozlabs-seed-logo.pdf}
+\wblogo{/var/home/aoz/code/oz-templates/assets/wbg-logo.png}
 \newsavebox{\oztabbox}
 % Full size if the table fits the text width, shrunk to fit if it does not.
 \newcommand{\widetab}[1]{\begin{lrbox}{\oztabbox}\small\input{tex-tables/#1}\end{lrbox}\ifdim\wd\oztabbox>\textwidth\resizebox{\textwidth}{!}{\usebox{\oztabbox}}\else\usebox{\oztabbox}\fi}
@@ -22,7 +23,9 @@
 \doctype{Working Report}
 \shorttitle{Multi-Model Summary, 2022--2050}
 \title{Heat and Cold Deaths Under Four Climate Scenarios, 2022--2050: A Multi-Model Summary}
-\author{Aaron Osgood-Zimmerman \quad\textperiodcentered\quad OZ Labs, for the World Bank}
+\author{Aaron Osgood-Zimmerman}
+\affiliation{OZ Labs}
+\preparedfor{the World Bank Global Climate-Health Program}
 \date{November 23, 2026}
 
 \begin{document}
@@ -70,6 +73,7 @@ Rates are deaths per 100,000 people per year, with population taken from the mea
 
 Countries are grouped by the World Bank's income groups and regions from its classification file of October 8, 2026~\cite{wbclass}, applied to all years: 74 high-income, 58 upper-middle-income, 47 lower-middle-income and 25 low-income countries and territories, and the seven World Bank regions. Cook Islands, Niue and Tokelau are not in that file, and we give them the income group and region of New Zealand, of which the World Bank's boundary files list them as territories. Values in the tables are stored to six significant figures.
 
+\clearpage
 \section{Results}\label{sec:results}
 
 \subsection{How many deaths, and how do they change over time?}
