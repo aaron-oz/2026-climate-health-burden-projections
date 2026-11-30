@@ -1,22 +1,25 @@
 % worked-example.tex -- step-by-step worked example of the temperature-attributable
 % mortality calculation, using real inputs for Colombia in 2022. Written November 2026.
 % Build: plain pdflatex (emacs, emacs-r container) or xelatex (bittensor-ubuntu), run
-% twice. ozreport.cls, ozcolors.sty and ozfonts.sty in this directory are symlinks to
-% ~/code/oz-templates/, and the logo is set by absolute path below, so no TEXINPUTS
+% twice. wbreport.cls and wbcolors.sty in this directory are symlinks to
+% ~/code/oz-templates/ (World Bank styled class), and the logo is set by absolute path
+% below, so no TEXINPUTS
 % setting is needed.
 % Every number is produced by output/worked-example-2026-11/trace_colombia_2022.R, which
 % recomputes it from the pipeline's inputs and checks it against the pipeline's outputs
 % (all checks agree exactly). The inputs come from a local rerun of the production
 % pipeline for Colombia, ACCESS-CM2, 2022, SSP2-4.5 and SSP5-8.5, which reproduces the
 % accepted ssp585 test bundle exactly.
-\documentclass[11pt]{ozreport}
+\documentclass[11pt]{wbreport}
 \usepackage{amsmath}
-\renewcommand{\ozdocmark}{/var/home/aoz/code/oz-templates/assets/ozlabs-seed-logo.pdf}
+\wblogo{/var/home/aoz/code/oz-templates/assets/wbg-logo.png}
 
 \doctype{Worked Example}
 \shorttitle{Colombia, 2022}
 \title{Temperature-Attributable Deaths, Step by Step: A Worked Example for Colombia in 2022}
-\author{Aaron Osgood-Zimmerman \quad\textperiodcentered\quad OZ Labs, for the World Bank}
+\author{Aaron Osgood-Zimmerman}
+\affiliation{OZ Labs}
+\preparedfor{the World Bank Global Climate-Health Program}
 \date{November 17, 2026}
 
 \begin{document}

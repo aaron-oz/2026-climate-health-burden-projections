@@ -1,1 +1,0 @@
-/var/home/aoz/code/oz-templates/ozreport.cls
