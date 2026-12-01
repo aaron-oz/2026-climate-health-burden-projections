@@ -1,5 +1,7 @@
 % worked-example.tex -- step-by-step worked example of the temperature-attributable
 % mortality calculation, using real inputs for Colombia in 2022. Written November 2026.
+% Versions shared outside the team are kept beside this file as
+% worked-example-YYYY-MM-DD.pdf, matching the \date line; do not overwrite one.
 % Build: plain pdflatex (emacs, emacs-r container) or xelatex (bittensor-ubuntu), run
 % twice. wbreport.cls and wbcolors.sty in this directory are symlinks to
 % ~/code/oz-templates/ (World Bank styled class), and the logo is set by absolute path
@@ -15,39 +17,39 @@
 \wblogo{/var/home/aoz/code/oz-templates/assets/wbg-logo.png}
 
 \doctype{Worked Example}
-\shorttitle{Colombia, 2022}
-\title{Temperature-Attributable Deaths, Step by Step: A Worked Example for Colombia in 2022}
+\shorttitle{Temperature-Attributable Deaths in Colombia, 2022}
+\title{Projected Temperature-Attributable Deaths, Step by Step: A Worked Example Using Colombia in 2022}
 \author{Aaron Osgood-Zimmerman}
 \affiliation{OZ Labs}
 \preparedfor{the World Bank Global Climate-Health Program}
-\date{November 30, 2026}
+\date{December 1, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This document follows one calculation from daily temperature to attributable deaths, using the actual inputs of our projections rather than illustrative values. The example is Colombia in 2022, under one climate model (ACCESS-CM2), for one cause of death (ischemic heart disease) and one uncertainty draw. We work through it first under the climate scenario SSP2-4.5 and then under SSP5-8.5, two of the Shared Socioeconomic Pathway scenarios. Every number was recomputed by separate code from the same inputs and agrees exactly with the output of the full calculation. The last two sections show how this single-draw result fits into the reported results, which add the other 16 causes, the other 499 draws and the other 23 climate models. The methods are summarized in the companion two-page note, \emph{Mortality Attributable to Non-Optimal Temperature Under Four Climate Scenarios, 2022--2050: Summary of Methods}.
+This document follows one calculation from daily temperature to attributable deaths, using the actual inputs of our projections rather than illustrative values. The example is Colombia in 2022, under one climate model (ACCESS-CM2), for one cause of death (ischemic heart disease) and one uncertainty draw, but the same calculation extends to all countries and all 17 temperature-sensitive causes considered, using the projected burden for 2022--2050 under daily temperature projections from 24 climate models under four different climate scenarios. We work through it first under the climate scenario SSP2-4.5 and then under SSP5-8.5, two of the Shared Socioeconomic Pathway scenarios. The last two sections show how this single-draw result fits into the reported results, which add the other 16 causes, the other 499 draws and the other 23 climate models. The methods are summarized in the companion two-page note, \emph{Projected Mortality Attributable to Non-Optimal Temperature Under Four Climate Scenarios, 2022--2050: Summary of Methods}.
 \end{abstract}
 
 \section{What is being calculated}\label{sec:what}
 
-For one country, year and cause of death, the number of deaths attributable to heat is
+For one country, year and cause of death, the number of deaths attributable to heat is taken to be
 \begin{equation}
   \text{heat-attributable deaths} = \text{deaths from the cause} \times \mathrm{PAF}^{\text{heat}},
 \end{equation}
-and likewise for cold. Here the population attributable fraction (PAF) is the share of the cause's deaths that would not have occurred had every day been at the temperature of lowest risk. Most of the calculation lies in computing the PAF, which combines three things: the daily temperature where people live, the exposure-response curve that gives the relative risk (RR) of death at each temperature, and the temperature of lowest risk, called the theoretical minimum risk exposure level (TMREL).
+and likewise for cold. Here the population attributable fraction (PAF) is the share of the cause's deaths that would not have occurred had every day been at the temperature that minimizes the death-weighted average risk across the 17 causes. Most of the calculation lies in computing the PAF, which combines three things: the daily temperature where people live, the exposure-response curve that gives the relative risk (RR) of death at each temperature, and the temperature of lowest risk, called the theoretical minimum risk exposure level (TMREL).
 
-We take these in order. Sections~\ref{sec:grid} to~\ref{sec:paf} build the PAF from the temperature and population on the grid, the temperature zones, the TMREL and the contribution of each day. Section~\ref{sec:deaths} turns the PAF into deaths, Section~\ref{sec:scenario} adjusts the deaths to a second climate scenario, and Section~\ref{sec:yll} converts deaths to years of life lost. Section~\ref{sec:pool} shows how the results for one draw are combined with the others, and the last section describes how the numbers were checked.
+We take these in order. Sections~\ref{sec:grid} to~\ref{sec:paf} build the PAF from the temperature and population on the grid, the temperature zones, the TMREL and the contribution of the population exposed to each day's temperature toward the annual burden. Section~\ref{sec:deaths} describes how PAF is converted to deaths, Section~\ref{sec:scenario} demonstrates how temperature-attributable burden is adjusted from the reference estimate to estimates under a different climate scenario, and Section~\ref{sec:yll} explains how deaths are converted to years of life lost. Section~\ref{sec:pool} shows how the results for one draw are combined with the others, and the last section points to further documents and references.
 
-Throughout, we use Colombia in 2022 (location 125 in the Global Burden of Disease, or GBD, study), daily temperature from the ACCESS-CM2 climate model, ischemic heart disease, and uncertainty draw number 0 of 500. Deaths come from the forecasts of the Institute for Health Metrics and Evaluation (IHME). Ischemic heart disease is the cause with the most deaths in Colombia, about a third of the deaths from the 17 temperature-related causes in 2022.
+Throughout, we use Colombia in 2022, daily temperature from the ACCESS-CM2 climate model, ischemic heart disease, and uncertainty draw number 0 of 500. Deaths come from the forecasts of the Institute for Health Metrics and Evaluation (IHME)~\cite{gbd2021fc}. Ischemic heart disease is the cause with the most deaths in Colombia, about a third of the deaths from the 17 temperature-related causes in 2022. Although 2022 is in the past at the time of writing (2026), it is the first year of IHME's forecasts, and the same calculation applies to every year of those forecasts (2022--2050 in our main analysis).
 
 \section{Temperature and population on the grid}\label{sec:grid}
 
-The temperature data come on a grid of 0.25 degrees (about 28\,km). Colombia covers 1,493 grid cells, so a year of daily temperature is $1{,}493 \times 365 = 544{,}945$ cell-days. Each cell also has a population count $N_p$ from the gridded population map for the scenario. Within the country, a cell-day is weighted by its share of the year's person-days,
+The global temperature data come on a grid of 0.25 degrees (about 28\,km). Colombia covers 1,493 grid cells, so a year of daily temperature is $1{,}493 \times 365 = 544{,}945$ cell-days. Each cell $p$, where $p$ runs from 1 to 1,493, also has a population count $N_p$, taken from the gridded population map for the scenario that the World Bank Climate Change Knowledge Portal (CCKP) publishes for each SSP, based on the Gridded Population of the World~\cite{cckp,gpw4}. Cell-days are weighted because the PAF describes the country's population rather than its land area, so that a hot or cold day in a densely populated cell counts for more than the same day in a sparsely populated one. Within the country, a cell-day is therefore weighted by its share of the year's person-days,
 \begin{equation}
   \pi_{p} = \frac{N_p}{365 \times \sum_{q} N_q},
 \end{equation}
-where the sum runs over all 1,493 cells, so the weights of all cell-days add to 1. The SSP2-4.5 map places 55,574,470 people in Colombia's cells and the SSP5-8.5 map 53,128,210. That difference does not carry into the death counts. Only the shares $\pi_p$ are used, and the number of people comes from IHME's national forecast instead.
+where $q$ also indexes the cells and the sum runs over all 1,493 of them, so the weights of all 544,945 cell-days add to 1. The SSP2-4.5 map places 55,574,470 people in Colombia's cells and the SSP5-8.5 map 53,128,210. That difference does not carry into the death counts. Only the shares $\pi_p$ are used, and the number of people comes from IHME's national forecast instead, to align with IHME's mortality counts, a fraction of which is calculated to be attributable to non-optimal temperature.
 
 We follow two cells through the example. The first, centered at 4.75\textdegree\,N, 74.00\textdegree\,W, is in the Bogotá area at high altitude, with 1,877,691 people and an annual mean temperature of 15.2\,\textdegree C in 2022. The second, at 11.00\textdegree\,N, 74.75\textdegree\,W, is in the Barranquilla area on the Caribbean coast, with 2,835,782 people and an annual mean temperature of 28.0\,\textdegree C. For the Bogotá cell, for example,
 \[
@@ -57,7 +59,14 @@ for each of its 365 days.
 
 \section{Temperature zones}\label{sec:zones}
 
-The exposure-response curves of Burkart et al.\ (\emph{Lancet}, 2021) differ by temperature zone, which is the annual mean temperature of a place rounded to the nearest degree, from 6 to 28\,\textdegree C. A cell's zone is set each year from that year's mean temperature, so the Bogotá cell is in zone 15 in 2022 and the Barranquilla cell in zone 28. People living in a hot place have a different curve from people in a cool place, meaning that the same day's temperature can carry a different risk in the two cells.
+The exposure-response curves of Burkart et al.~\cite{burkart2021}, which we use in this analysis, differ by temperature zone, which is the annual mean temperature of a place rounded to the nearest degree, from 6 to 28\,\textdegree C. A cell's zone is set each year from that year's mean temperature. This means that people living in a hot place have a different curve from people in a cool place, so that the same temperature can imply a different risk for people living in different temperature zones. In 2022, the Bogotá cell is in zone 15 and the Barranquilla cell in zone 28. Figure~\ref{fig:rr} shows the curves for ischemic heart disease in these two zones, with each draw expressed relative to its own temperature of lowest risk (Sections~\ref{sec:tmrel} and~\ref{sec:day}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_rr_ihd_zones.pdf}
+\caption{Relative risk of death from ischemic heart disease by daily mean temperature, Colombia 2022, in zone 15 (left) and zone 28 (right), with each of the 500 draws divided by its value at that draw's own TMREL. \textbf{Dark line}: mean over the 500 draws. \textbf{Blue band}: 2.5th to 97.5th percentile over the draws. \textbf{Dashed line}: the TMREL of draw 0 (23.0\,\textdegree C and 26.9\,\textdegree C). \textbf{Gray area}: the range of daily temperatures in the example cell in 2022 under ACCESS-CM2, SSP2-4.5. Each curve is drawn over the temperature range for which it is defined in its zone.}
+\label{fig:rr}
+\end{figure}
 
 \section{The temperature of lowest risk}\label{sec:tmrel}
 
@@ -65,9 +74,9 @@ The TMREL is the daily temperature at which the average relative risk across the
 \begin{equation}
   \mathrm{TMREL}_z = \arg\min_{T} \; \sum_{c} w_c \, \mathrm{RR}_c(z, T),
 \end{equation}
-where the minimum is searched in steps of 0.1\,\textdegree C between 6.6 and 34.6\,\textdegree C.
+where the minimum is searched for in steps of 0.1\,\textdegree C between 6.6 and 34.6\,\textdegree C.
 
-In zone 15, the weighted relative risk reaches its minimum of 0.9400 at 23.0\,\textdegree C and is 0.9730 at 5 degrees on either side, so the TMREL for the Bogotá cell is 23.0\,\textdegree C. In zone 28 the TMREL is 26.9\,\textdegree C. The weighted relative risk is below 1 at its minimum because the curves have an arbitrary baseline. The next step removes that baseline.
+In zone 15, the weighted relative risk reaches its minimum of 0.9400 at 23.0\,\textdegree C, so the TMREL for the Bogotá cell is 23.0\,\textdegree C. In zone 28 the TMREL is 26.9\,\textdegree C. The weighted relative risk is below 1 at its minimum because the curves have an arbitrary baseline. The next step removes that baseline.
 
 \section{The contribution of one day in one place}\label{sec:day}
 
@@ -75,44 +84,49 @@ For a given day, the relative risk is read from the curve at that day's temperat
 \begin{equation}
   \widetilde{\mathrm{RR}} = \frac{\mathrm{RR}(z, T)}{\mathrm{RR}(z, \mathrm{TMREL}_z)}.
 \end{equation}
+
+As with the TMREL (Section~\ref{sec:tmrel}), this computation is done separately for each temperature zone and uncertainty draw.
+
 A day warmer than the TMREL counts toward heat and a colder day toward cold. The day's contribution to the PAF is its weight times the attributable fraction for that day,
 \begin{equation}
   \text{contribution} = \pi_p \times \frac{\widetilde{\mathrm{RR}} - 1}{\widetilde{\mathrm{RR}}}
   \qquad \text{(and } \pi_p \times (\widetilde{\mathrm{RR}} - 1) \text{ when } \widetilde{\mathrm{RR}} < 1\text{)}.
 \end{equation}
-Table~\ref{tab:days} works through three days for ischemic heart disease, draw 0, under SSP2-4.5.
+Table~\ref{tab:days} works through the coldest and the hottest day of 2022 in each of the two example cells, for ischemic heart disease, draw 0, under SSP2-4.5.
 
 \begin{table}[h]
 \centering
 \small
-\caption{Three cell-days for ischemic heart disease, Colombia 2022, ACCESS-CM2, SSP2-4.5, draw 0. RR at $T$ and at the TMREL are read from the zone's curve. The rescaled RR is their ratio, and the contribution is $\pi_p (\widetilde{\mathrm{RR}}-1)/\widetilde{\mathrm{RR}}$.}
+\caption{Four cell-days for ischemic heart disease, Colombia 2022, ACCESS-CM2, SSP2-4.5, draw 0: the coldest and the hottest day of the year in each example cell. RR at $T$ and at the TMREL are read from the zone's curve. The rescaled RR is their ratio, and the contribution is $\pi_p (\widetilde{\mathrm{RR}}-1)/\widetilde{\mathrm{RR}}$.}
 \label{tab:days}
-\begin{tabular}{lccc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
 \toprule
- & Bogotá, coldest day & Barranquilla, coldest day & Barranquilla, hottest day \\
+ & \multicolumn{2}{c}{Bogotá cell} & \multicolumn{2}{c}{Barranquilla cell} \\
+ & Coldest day & Hottest day & Coldest day & Hottest day \\
 \midrule
-Date & July 30 & February 18 & June 16 \\
-Zone, TMREL & 15, 23.0\,\textdegree C & 28, 26.9\,\textdegree C & 28, 26.9\,\textdegree C \\
-Temperature $T$ & 12.4\,\textdegree C & 26.1\,\textdegree C & 29.3\,\textdegree C \\
-Counts toward & cold & cold & heat \\
-RR at $T$ & 1.065343 & 1.007091 & 1.026168 \\
-RR at TMREL & 0.951500 & 0.981220 & 0.981220 \\
-Rescaled RR & 1.119647 & 1.026366 & 1.045808 \\
-Weight $\pi_p$ & $9.2567 \times 10^{-5}$ & $1.3980 \times 10^{-4}$ & $1.3980 \times 10^{-4}$ \\
-Contribution & $9.8918 \times 10^{-6}$ & $3.5913 \times 10^{-6}$ & $6.1235 \times 10^{-6}$ \\
+Date & July 30 & January 20 & February 18 & June 16 \\
+Zone, TMREL & 15, 23.0\,\textdegree C & 15, 23.0\,\textdegree C & 28, 26.9\,\textdegree C & 28, 26.9\,\textdegree C \\
+Temperature $T$ & 12.4\,\textdegree C & 18.8\,\textdegree C & 26.1\,\textdegree C & 29.3\,\textdegree C \\
+Counts toward & cold & cold & cold & heat \\
+RR at $T$ & 1.065343 & 0.968011 & 1.007091 & 1.026168 \\
+RR at TMREL & 0.951500 & 0.951500 & 0.981220 & 0.981220 \\
+Rescaled RR & 1.119647 & 1.017353 & 1.026366 & 1.045808 \\
+Weight $\pi_p$ & $9.2567 \times 10^{-5}$ & $9.2567 \times 10^{-5}$ & $1.3980 \times 10^{-4}$ & $1.3980 \times 10^{-4}$ \\
+Contribution & $9.8918 \times 10^{-6}$ & $1.5789 \times 10^{-6}$ & $3.5913 \times 10^{-6}$ & $6.1235 \times 10^{-6}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-For the Bogotá day, for instance, the rescaled relative risk is $1.065343 / 0.951500 = 1.119647$, and the contribution is
+For the coldest Bogotá day, the rescaled relative risk is $1.065343 / 0.951500 = 1.119647$, so the contribution is
 \[
   9.2567 \times 10^{-5} \times \frac{0.119647}{1.119647} = 9.8918 \times 10^{-6}.
 \]
-The middle column of Table~\ref{tab:days} shows that ``cold'' is relative to the local TMREL. A day of 26.1\,\textdegree C in Barranquilla counts toward cold, because the TMREL there is 26.9\,\textdegree C. Bogotá, in contrast, never reaches its TMREL of 23.0\,\textdegree C in this simulated year (its warmest day is 18.8\,\textdegree C), so all of its days count toward cold.
+The two middle columns of Table~\ref{tab:days} show that ``cold'' is relative to the local TMREL. Bogotá never reaches its TMREL of 23.0\,\textdegree C in this simulated year, so even its hottest day, at 18.8\,\textdegree C, counts toward cold, and all of its days do. Likewise, a day of 26.1\,\textdegree C in Barranquilla counts toward cold, because the TMREL there is 26.9\,\textdegree C.
 
 \section{The country's attributable fractions}\label{sec:paf}
 
-The country's PAF for heat is the sum of the contributions of all cell-days that count toward heat, and the PAF for cold is the sum over the cell-days that count toward cold. For ischemic heart disease, draw 0, under SSP2-4.5, the 544,945 cell-days give
+The country's PAF for heat for one year is the sum of the contributions of all cell-days within that year and country that count toward heat, and the PAF for cold is the sum over the cell-days that count toward cold. For ischemic heart disease, draw 0, under SSP2-4.5, the 544,945 cell-days give
 \[
   \mathrm{PAF}^{\text{heat}} = 0.549\%, \qquad \mathrm{PAF}^{\text{cold}} = 4.305\%.
 \]
@@ -124,11 +138,10 @@ IHME's forecast for draw 0 has 55,058 deaths from ischemic heart disease in Colo
 \[
   55{,}058 \times 0.549\% = 302.3 \text{ heat deaths}, \qquad 55{,}058 \times 4.305\% = 2{,}370.3 \text{ cold deaths}.
 \]
-In practice the multiplication is done for each age group and sex and then summed. This gives the same totals, because the fraction is the same in every group.
 
 \section{Deaths under a second scenario}\label{sec:scenario}
 
-IHME's forecast already contains the effect of SSP2-4.5 temperatures on ischemic heart disease, through a scalar of $1/(1-\mathrm{PAF})$ on the death rate. To obtain deaths under another scenario $X$, we remove that effect and apply the scenario's own, using fractions computed for both scenarios with the same climate model and draw:
+IHME's forecast already contains the effect of SSP2-4.5 temperatures on ischemic heart disease, through a scalar of $1/(1-\mathrm{PAF}_{\text{SSP2-4.5}})$ on the death rate. To obtain deaths under another scenario $X$, we remove that effect and apply the scenario's own, using fractions computed for both scenarios with the same climate model and draw:
 \begin{equation}
   m_X = m_{\text{IHME}} \times \frac{1 - \mathrm{PAF}_{\text{SSP2-4.5}}}{1 - \mathrm{PAF}_X},
 \end{equation}
@@ -142,18 +155,28 @@ This single year of a single climate model has fewer heat deaths and more cold d
 
 \section{Years of life lost}\label{sec:yll}
 
-Years of life lost (YLLs) multiply the attributable deaths in each age group by the remaining life expectancy at the start of that group, taken from the country's life table in the United Nations World Population Prospects 2024. For men aged 70 to 74, the forecast has 3,944.2 deaths from ischemic heart disease for draw 0, of which $3{,}944.2 \times 4.305\% = 169.80$ are attributable to cold under SSP2-4.5. Life expectancy at age 70 for Colombian men in 2022 is 12.525 years, so these deaths account for $169.80 \times 12.525 = 2{,}126.8$ years of life lost. The country's YLLs are the sum over all age groups and both sexes.
+Years of life lost (YLLs) is calculated by multiplying the attributable deaths in each age group by the remaining life expectancy at the start of that group, taken from the country's life table in the United Nations World Population Prospects 2024~\cite{wpp2024}. For men aged 70 to 74, the forecast has 3,944.2 deaths from ischemic heart disease for draw 0, of which $3{,}944.2 \times 4.305\% = 169.80$ are attributable to cold under SSP2-4.5. Life expectancy at age 70 for Colombian men in 2022 is 12.525 years, so these deaths account for $169.80 \times 12.525 = 2{,}126.8$ years of life lost. The country's YLLs for each year and cause are found by summing over the respective YLLs for all age groups and sexes.
 
 \section{From one draw to the reported numbers}\label{sec:pool}
 
-The calculations of Sections~\ref{sec:grid} to~\ref{sec:yll} are repeated for all 17 causes and all 500 draws. Each draw uses its own draw of the exposure-response curves, its own TMREL derived from those curves, and its own draw of IHME's mortality forecast, so each draw is one internally consistent version of the calculation. Summed over the 17 causes, the 500 draws for Colombia in 2022 under ACCESS-CM2 give a mean of 954 heat deaths (95\% of draws between 580 and 1,351) and 4,248 cold deaths (3,467 to 5,098) under SSP2-4.5. Under SSP5-8.5 they give 620 heat deaths (355 to 908) and 4,711 cold deaths (3,871 to 5,680).
+The calculations of Sections~\ref{sec:grid} to~\ref{sec:yll} are repeated for all 17 causes and all 500 draws, which represent the uncertainty in the estimated quantities. Each draw in the analysis comprises a draw of the exposure-response curves, its own TMREL derived from those curves, and its own draw of IHME's mortality forecast, so each draw is one internally consistent version of the calculation. The climate models do not enter as draws: each climate model supplies a single series of daily temperatures for each scenario, and the variation across climate models is captured by repeating the whole calculation for each model, as described in the next paragraph. Summed over the 17 causes, the 500 draws for Colombia in 2022 under ACCESS-CM2 give a mean of 954 heat deaths (95\% of draws between 580 and 1,351) and 4,248 cold deaths (3,467 to 5,098) under SSP2-4.5. Under SSP5-8.5 they give 620 heat deaths (355 to 908) and 4,711 cold deaths (3,871 to 5,680). We also calculate 80\% and 66\% uncertainty intervals in the primary analysis, but the remaining intervals reported in this example all use 95\% central quantiles.
 
-The whole calculation is then repeated for each of the 24 climate models, and the 500 draws of all 24 models (12,000 values) are pooled. The reported range therefore reflects both the uncertainty in the curves and the mortality forecast and the disagreement between climate models. Differences between scenarios are computed draw by draw within each climate model before pooling.
+The whole calculation is then repeated for each of the 24 climate models, and the 500 draws of all 24 models (12,000 values) are pooled. The reported uncertainty intervals therefore reflect uncertainty in the RR curves, uncertainty in the mortality forecast, and the uncertainty stemming from variation across the 24 climate models. Differences between scenarios are computed draw by draw within each climate model before pooling.
 
-For Colombia, averaged over 2041--2050, this gives 1,712 heat deaths per year under SSP2-4.5 (95\% interval 776 to 3,112) and 2,217 under SSP5-8.5 (1,004 to 4,095), a difference of 505 per year (153 to 1,206). For cold, the figures are 8,336 (5,947 to 11,297) and 7,913 (5,549 to 10,798), a difference of $-423$ (from $-907$ to $-116$). By the 2040s, and over many climate models, SSP5-8.5 has more heat deaths and fewer cold deaths than SSP2-4.5 in Colombia, which is the opposite of the single year of a single model in Section~\ref{sec:scenario}.
+For Colombia, averaged over 2041--2050, this gives 1,712 heat deaths per year under SSP2-4.5 (95\% interval 776 to 3,112) and 2,217 under SSP5-8.5 (1,004 to 4,095), a difference of 505 per year (153 to 1,206). For cold, the figures are 8,336 (5,947 to 11,297) and 7,913 (5,549 to 10,798), a difference of $-423$ (from $-907$ to $-116$). By the 2040s, and over many climate models, SSP5-8.5 has more heat deaths and fewer cold deaths than SSP2-4.5 in Colombia, differing from the single year of a single model in Section~\ref{sec:scenario}.
 
-\section{How the numbers were checked}
+\section{Additional resources}
 
-Each value above was recomputed by separate code from the same inputs (the daily temperature on the grid, the exposure-response curves, the derived TMRELs and IHME's mortality draws), and compared with the output of the full calculation. The country fractions for both scenarios, the TMRELs for both zones, the scenario adjustment and the SSP5-8.5 attributable deaths all agree to the precision stored. The inputs themselves come from a rerun of the full calculation for this model and year, and that rerun's output for both scenarios matches the reported results exactly. Because the example covers one climate model, one year, one cause and one draw, it shows how the calculation works and not how large or how uncertain the burden is. For those questions, the reader may consult the pooled results in the companion report, \emph{Heat and Cold Deaths Under Four Climate Scenarios, 2022--2050: A Multi-Model Summary}.
+This example covers one climate model, one year, one cause and one draw, so it shows how the calculation works but not how large or how uncertain the burden is. Two companion documents cover the rest. The methods are summarized in \emph{Projected Mortality Attributable to Non-Optimal Temperature Under Four Climate Scenarios, 2022--2050: Summary of Methods}, and the pooled results for all countries, causes, scenarios and periods, with their uncertainty, are reported in \emph{Heat and Cold Deaths Under Four Climate Scenarios, 2022--2050: A Multi-Model Summary}. The exposure-response curves and the definition of the TMREL come from Burkart et al.~\cite{burkart2021}, within the GBD study's framework for attributable burden~\cite{gbd2021rf}. The mortality and population forecasts are IHME's GBD 2021 reference forecasts~\cite{gbd2021fc}, the daily temperature and the gridded population come from the Climate Change Knowledge Portal~\cite{cckp,gpw4}, and the life tables come from the United Nations World Population Prospects 2024~\cite{wpp2024}.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{burkart2021} Burkart KG, Brauer M, Aravkin AY, et al. Estimating the cause-specific relative risks of non-optimal temperature on daily mortality: a two-part modelling approach applied to the Global Burden of Disease Study. \emph{Lancet} 2021;398:685--697. doi:10.1016/S0140-6736(21)01700-1.
+\bibitem{gbd2021rf} GBD 2021 Risk Factors Collaborators. Global burden and strength of evidence for 88 risk factors in 204 countries and 811 subnational locations, 1990--2021. \emph{Lancet} 2024;403:2162--2203. doi:10.1016/S0140-6736(24)00933-4.
+\bibitem{gbd2021fc} GBD 2021 Forecasting Collaborators. Burden of disease scenarios for 204 countries and territories, 2022--2050. \emph{Lancet} 2024;403:2204--2256. doi:10.1016/S0140-6736(24)00685-8.
+\bibitem{cckp} World Bank. Climate Change Knowledge Portal: Projected Climate Data, CMIP6 0.25-Degree. doi:10.57966/b54h-7s87.
+\bibitem{gpw4} CIESIN, Columbia University. Gridded Population of the World, Version 4 (GPWv4): Population Count, Revision 11. NASA SEDAC; 2018. doi:10.7927/H4JW8BX5.
+\bibitem{wpp2024} UN DESA Population Division. World Population Prospects 2024. New York: United Nations; 2024.
+\end{thebibliography}
 
 \end{document}
