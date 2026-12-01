@@ -1,0 +1,203 @@
+% summary-tables-guide.tex -- reader's guide to the final summary tables (the "summary
+% database") of the temperature-attributable mortality projections, 2022-2050: every
+% file, every column, every code, with worked examples. Written December 2026.
+% Versions shared outside the team are kept beside this file as
+% summary-tables-guide-YYYY-MM-DD.pdf, matching the \date line; do not overwrite one.
+% Build: plain pdflatex (emacs, emacs-r container) or xelatex (bittensor-ubuntu), run
+% twice. wbreport.cls and wbcolors.sty in this directory are symlinks to
+% ~/code/oz-templates/, and the logo is set by absolute path below, so no TEXINPUTS
+% setting is needed. No bibliography step.
+% Sources: the tables themselves (final pass of 2026-11-22) and the header of
+% global-scripts/util_final_tables.R, which wrote them. Sizes, row counts, codes and the
+% example values were read from the tables by output/closeout-deck-2026-12/guide_facts.R
+% (output in output/closeout-deck-2026-12/guide_facts.txt).
+\documentclass[11pt]{wbreport}
+\usepackage{array}
+\usepackage{longtable}
+\wblogo{/var/home/aoz/code/oz-templates/assets/wbg-logo.png}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+% \leavevmode so that a cell starting with \code does not start with an empty line
+\renewcommand{\code}[1]{\leavevmode{\ttfamily\color{wbblue}#1}}
+
+\doctype{Data Guide}
+\shorttitle{Guide to the Summary Tables}
+\title{Projected Mortality Attributable to Non-Optimal Temperature, 2022--2050: Guide to the Summary Tables}
+\author{Aaron Osgood-Zimmerman}
+\affiliation{OZ Labs}
+\preparedfor{the World Bank Global Climate-Health Program}
+\date{December 1, 2026}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+
+\section{What the tables are}
+
+The summary tables hold the results of the projections of deaths and years of life lost attributable to heat and to cold in 204 countries and territories from 2022 to 2050, under four climate scenarios (SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5). The methods are described in the two-page methods summary, and one country is followed through every step in the worked example (Colombia, 2022).
+
+Every table was computed in one final pass on November 22, 2026, from the full set of results: 24 climate models (those that provide all four scenarios) and 500 uncertainty draws for each, so that every reported number summarizes 12,000 values. Each mean and range was computed from those values directly, never from other tables, and countries add up to their groups, and causes and ages to their totals, to within the rounding of the tables (a relative $7\times10^{-6}$).
+
+The tables are plain comma-separated text files, compressed with gzip (\code{.csv.gz}), which R, Python, Stata and most spreadsheet tools read directly. Together they take about 2 GB. They are kept, for now, in the production computing environment, with a review copy at OZ Labs; where they will be hosted is not yet decided.
+
+\section{How to read any value}
+
+\begin{itemize}[leftmargin=1.2em]
+  \item \textbf{Per year.} Every value for a period is an average per year over that period: the period's total divided by its number of years (9 for 2022--2030, 10 for each later decade, 29 for 2022--2050).
+  \item \textbf{Mean and ranges.} \code{mean} is the mean of the 12,000 pooled values. \code{lower95} and \code{upper95} bound the middle 95\% of them (the 2.5th and 97.5th percentiles), and likewise for 80\% and 66\%.
+  \item \textbf{Difference from SSP2-4.5.} The \code{diff\_} columns give the same statistics for the scenario minus SSP2-4.5, taken within each climate model and draw before pooling. They are empty for SSP2-4.5 itself. This is the range to use for a difference between scenarios; it cannot be worked out from the two scenarios' own ranges.
+  \item \textbf{Rates.} The main and annual tables carry the population (\code{pop}), so a crude rate per 100,000 people per year is \code{mean / pop * 100000}. Age-standardized rates are in their own table.
+  \item \textbf{Negative values.} The risk curves imply slightly lower injury risk on cold days than at the temperature of lowest risk, so cold values for the injury causes are negative. They stay in every total. A cold total for an age group dominated by injuries (for example, young men) can therefore be negative.
+\end{itemize}
+
+\begin{wbcaveat}{Ranges cannot be added}
+The ranges in different rows cannot be combined. Adding the \code{upper95} values of two countries does not give the \code{upper95} of their sum, and no arithmetic on the tables can. For a new grouping of countries or years, or a range on a monetary value, the calculation must go back to the compact copy (Section~\ref{sec:compact}) and be done draw by draw. Means, by contrast, can be added.
+\end{wbcaveat}
+
+\section{The files}
+
+Table~\ref{tab:files} lists the files. The main tables are the core; the annual, age-standardized and historical tables extend them; the last three were made to check the results and are kept for transparency.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Files of the summary tables. Rows are as read on December 1, 2026.}\label{tab:files}
+\begin{tabular}{@{}L{4.6cm}L{9.2cm}r@{}}
+\toprule
+File & One row per & Size \\
+\midrule
+\code{main/location\_\{id\}.csv.gz},\newline \code{main/group\_\{name\}.csv.gz} & one file per country or group (217 files); 139,392 rows each: scenario $\times$ period $\times$ cause $\times$ age $\times$ sex $\times$ measure & 1.9 GB \\
+\code{annual.csv.gz} & place $\times$ scenario $\times$ single year $\times$ measure, all causes, ages and sexes (151,032 rows) & 8 MB \\
+\code{asr.csv.gz} & place $\times$ scenario $\times$ period $\times$ sex $\times$ cause $\times$ measure, age-standardized rates (1,374,912 rows) & 80 MB \\
+\code{historical.csv.gz} & GBD 2019-round estimates for 1990, 2010 and 2019, all causes, ages and sexes (7,596 rows) & 0.2 MB \\
+\code{vetting.csv.gz} & place $\times$ scenario $\times$ period $\times$ measure: checking quantities (20,832 rows) & 0.7 MB \\
+\code{crossing.csv.gz} & place $\times$ scenario: when heat overtakes cold (868 rows) & $<$0.1 MB \\
+\code{temperature.csv.gz} & country $\times$ climate model $\times$ scenario $\times$ year (84,864 rows) & 1 MB \\
+\code{units.csv} & place: identifier, type, name, number of countries (217 rows) & $<$0.1 MB \\
+\code{run\_info.txt} & a record of the run: models, draws, periods, inputs & $<$0.1 MB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two further items in the folder are working files and can be left out of any shared copy: \code{parts/} (868 per-place pieces from which the combined annual, age-standardized, vetting and crossing tables were assembled, 0.3 GB) and \code{historical\_as\_delivered\_2026-11-22.csv.gz} (the historical table before 95\% ranges were added to the country and World counts).
+
+\section{Columns shared by every table}
+
+Every projection table begins with the same key columns (Table~\ref{tab:keys}), so tables can be stacked and filtered together, and the historical table uses the same keys so its rows can be read next to the projections.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Key columns.}\label{tab:keys}
+\begin{tabular}{@{}L{2.4cm}L{10.6cm}@{}}
+\toprule
+Column & Values \\
+\midrule
+\code{source} & \code{projection}, or \code{GBD 2019 round} in the historical table \\
+\code{scenario} & \code{ssp126}, \code{ssp245} (the reference), \code{ssp370}, \code{ssp585}; \code{historical} in the historical table \\
+\code{unit\_type} & \code{location} (a country or territory) or \code{group} \\
+\code{unit} & for a location, its IHME location identifier (for example \code{163} for India); for a group, its name. \code{units.csv} gives the name of every unit \\
+\code{period} & \code{2022-2030}, \code{2031-2040}, \code{2041-2050}, \code{2022-2050}; \code{year} instead in the annual table \\
+\code{cause} & \code{all}, a single cause, or a cause group (Table~\ref{tab:causes}) \\
+\code{age} & \code{all}; seventeen 5-year groups \code{0-4}, \code{5-9}, \ldots, \code{75-79}, \code{80+}; and four broad groups \code{under5}, \code{a15\_49}, \code{a15\_64}, \code{a65plus} \\
+\code{sex} & \code{both}, \code{male}, \code{female} \\
+\code{measure} & \code{deaths\_heat}, \code{deaths\_cold}, \code{deaths\_nonopt} (heat plus cold), and the same three for years of life lost, \code{yll\_heat}, \code{yll\_cold}, \code{yll\_nonopt} \\
+\code{metric} & \code{count} (deaths or years of life lost per year) or \code{rate\_asr} (age-standardized, per 100,000 people per year); the historical table also has \code{rate\_crude} and \code{percent} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The groups are the World (204 countries and territories); the four World Bank income groups, high (74), upper middle (58), lower middle (47) and low income (25); all low- and middle-income countries together (130); and the seven World Bank regions: East Asia and Pacific (37), Europe and Central Asia (52), Latin America and the Caribbean (35), Middle East, North Africa, Afghanistan and Pakistan (23), North America (3), South Asia (6) and Sub-Saharan Africa (48). In file names, spaces become underscores and ``\&'' and commas are dropped (\code{group\_Sub-Saharan\_Africa.csv.gz}).
+
+\begin{table}[htbp]
+\centering\small
+\caption{Cause codes. The cause groups are sums of the single causes listed.}\label{tab:causes}
+\begin{tabular}{@{}L{3.3cm}L{9.7cm}@{}}
+\toprule
+Code & Cause \\
+\midrule
+\code{cvd\_ihd} & ischemic heart disease \\
+\code{cvd\_stroke} & stroke \\
+\code{cvd\_htn} & hypertensive heart disease \\
+\code{cvd\_cmp} & cardiomyopathy and myocarditis \\
+\code{resp\_copd} & chronic obstructive pulmonary disease \\
+\code{lri} & lower respiratory infections \\
+\code{diabetes} & diabetes mellitus \\
+\code{ckd} & chronic kidney disease \\
+\code{inj\_trans\_road}, \code{inj\_trans\_other} & road injuries; other transport injuries \\
+\code{inj\_drowning}, \code{inj\_mech} & drowning; exposure to mechanical forces \\
+\code{inj\_animal}, \code{inj\_disaster} & animal contact; exposure to forces of nature \\
+\code{inj\_othunintent} & other unintentional injuries \\
+\code{inj\_suicide}, \code{inj\_homicide} & self-harm; interpersonal violence \\
+\midrule
+\code{cardiovascular} & the four \code{cvd\_} causes \\
+\code{diabetes\_kidney} & \code{diabetes} and \code{ckd} \\
+\code{injuries} & the nine \code{inj\_} causes \\
+\code{all\_but\_disaster} & all causes except \code{inj\_disaster}, for the countries where rare disaster-scale values in the death forecast make totals unstable (Haiti and Honduras in particular) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Each table in detail}
+
+\subsection{Main tables}
+
+One file per place, each with every combination of 4 scenarios, 4 periods, 22 cause slices, 22 age slices, 3 sexes and 6 measures. After the key columns come
+\code{n\_years}, \code{n\_models} (24) and \code{n\_draws} (500);
+\code{mean} and the six range bounds;
+\code{pop}, the mean population per year of that age and sex over the period (IHME's forecast, mean over its draws);
+\code{ihme\_deaths}, IHME's forecast deaths per year from that cause slice in that age and sex, before any scenario adjustment, so it is the same in every scenario and is given for context;
+and the seven \code{diff\_} columns.
+Years of life lost multiply each death by the remaining life expectancy at the start of its 5-year age group, from the country's national life table (United Nations World Population Prospects 2024), so they are not directly comparable with GBD's, which use one reference life table for all countries.
+
+\subsection{Annual table}
+
+The same statistics, \code{pop} and \code{ihme\_deaths} for every single year from 2022 to 2050, for every place and scenario, all causes, all ages and both sexes together. Single years vary a good deal with simulated weather within a climate model, so the decades are the recommended unit for reporting. The annual table is mainly useful to show that variability, and to compute means (but not ranges) for periods other than those in the main tables.
+
+\subsection{Age-standardized rates}
+
+Rates per 100,000 people per year for every place, scenario, period, sex and cause slice, standardized to the GBD world population age standard over the seventeen 5-year age groups, with means, ranges and \code{diff\_} columns. They hold the age structure fixed, so they separate changes in risk at a given age from population aging.
+
+\subsection{Historical table}
+
+Estimates published by the GBD 2019 round, whose method these projections follow, for 1990, 2010 and 2019 (\code{period} holds the year), for every country and group: all causes, all ages and both sexes; heat, cold and both. Countries and the World have counts, crude rates, age-standardized rates and percent of all deaths, with GBD's 95\% ranges. The other groups have counts and crude rates only, built from GBD's country estimates and population, without ranges. The table adds \code{name} and \code{location\_id} columns. It is meant to be read alongside the projections (for example, 2019 against 2022) and has no scenario dimension.
+
+\subsection{Checking tables}
+
+These three tables were made to check the results and are kept so others can see the checks.
+
+\begin{itemize}[leftmargin=1.2em]
+  \item \code{vetting.csv.gz}, all causes, ages and sexes: \code{model\_min} and \code{model\_max}, the lowest and highest of the 24 climate-model means; \code{between\_share}, the share of the pooled variance that lies between climate models; \code{af\_mean} and ranges, the attributable fraction (attributable deaths divided by IHME's forecast deaths, per draw; on death rows only); \code{heat\_above\_cold\_share}, the share of (model, draw) pairs with more heat than cold deaths (on heat rows); \code{models\_above\_ref}, the number of models whose mean is above SSP2-4.5.
+  \item \code{crossing.csv.gz}: for each (model, draw) pair, a straight line is fitted to yearly heat minus cold deaths over 2022--2050. \code{share\_above\_at\_start}, \code{share\_crossing\_within} and \code{share\_below\_at\_end} are shares of pairs, and \code{median\_crossing\_year} is the median year among pairs that cross within the period. The three shares are not mutually exclusive (they sum to more than 1 in 367 of 868 rows), so they should not be read as a split of the pairs into three categories. A straight line is a strong simplification, and these columns describe direction, not a date.
+  \item \code{temperature.csv.gz}: the population-weighted annual mean temperature (\code{temp\_popw}, \textdegree C) of each country, climate model and scenario, for 2022, 2030, 2040 and 2050 only. Unlike the other tables, it covers every climate model available for each scenario (26 for SSP1-2.6, 27 for SSP2-4.5, 24 for SSP3-7.0, 27 for SSP5-8.5), not only the 24 common ones.
+\end{itemize}
+
+\section{Examples}
+\sloppy
+
+\paragraph{Heat deaths at ages 65 and over in Sub-Saharan Africa, 2041--2050.} In the Sub-Saharan Africa main table (file name in the code below), take the rows with \code{period} \code{2041-2050}, \code{cause} \code{all}, \code{age} \code{a65plus}, \code{sex} \code{both} and \code{measure} \code{deaths\_heat}. There is one row per scenario. Under SSP5-8.5, \code{mean} is 50,657 deaths per year (95\% range 29,703 to 77,477), and \code{diff\_mean} is 4,658 more than SSP2-4.5 (95\% range of the difference $-702$ to 11,896, so the difference is not clearly above zero). With \code{pop} of 101.37 million people aged 65 and over, the crude rate is 50.0 per 100,000 per year. In R:
+\begin{verbatim}
+x <- read.csv("main/group_Sub-Saharan_Africa.csv.gz")
+subset(x, period == "2041-2050" & cause == "all" & age == "a65plus" &
+          sex == "both" & measure == "deaths_heat")
+\end{verbatim}
+or in Python, \verb|pandas.read_csv("main/group_Sub-Saharan_Africa.csv.gz")| and the same filter.
+
+\paragraph{India under SSP5-8.5 against SSP2-4.5.} \code{units.csv} gives India's identifier, 163, so its main table is \code{main/location\_163.csv.gz}. For all causes, ages and both sexes in 2041--2050, heat deaths are 231,555 per year under SSP2-4.5 and 255,064 under SSP5-8.5; the \code{diff\_} columns give a difference of 23,509 (95\% range $-5{,}402$ to 80,206).
+
+\paragraph{Age-standardized cold deaths among women in Colombia.} In \code{asr.csv.gz}, rows with \code{unit} \code{125} (Colombia), \code{sex} \code{female}, \code{cause} \code{all}, \code{measure} \code{deaths\_cold}, \code{scenario} \code{ssp245}: 6.85 per 100,000 per year in 2022--2030 (95\% range 5.43 to 8.32) and 5.15 in 2041--2050 (3.66 to 7.02).
+
+\fussy
+\section{The compact copy behind the tables}\label{sec:compact}
+
+The tables are summaries; they cannot produce ranges for new groupings or for monetary values. For that, a compact copy of every result is kept (69.7 GB for the 204 countries and territories, beside the full output of about 10 TB in the production computing environment). For each country it stores IHME's forecast deaths by draw, sex, age, cause and year, and, for each climate model and scenario, three numbers by draw, cause and year: the scenario's scaling of IHME's deaths and the heat and cold attributable fractions. Attributable deaths at full detail are the product of the two, which is how the original output was computed. When the copy was written, it was checked against every one of the 615,264 original result files and rebuilds each to within a relative $1.8\times10^{-7}$.
+
+A short reader in base R (\code{read\_compact.R}, kept with the copy) returns, for one country, climate model, scenario and year, heat and cold deaths for every draw, sex, age and cause. Any total, and any monetary value, can be computed draw by draw from these and then summarized, which gives valid ranges. The final tables were computed this way (code in \code{global-scripts/util\_final\_tables.R} of the project repository).
+
+\section{What the tables do not contain}
+
+\begin{itemize}[leftmargin=1.2em]
+  \item Monetary values. Valuation is separate work, to be computed from the compact copy.
+  \item Climate models without an SSP2-4.5 run, which cannot be scaled to IHME's forecast, and sensitivity results for other choices of climate models (these are in the working report).
+  \item Years after 2050, subnational results, and any allowance for adaptation: the risk curves are the same in every year.
+  \item Uncertainty from the downscaling and bias correction of temperature, the gridded population, or the choice of risk curves; the ranges cover the climate models, the risk curves' uncertainty draws and IHME's forecast draws only.
+\end{itemize}
+
+\end{document}

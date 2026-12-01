@@ -1,0 +1,51 @@
+% deliverables.tex -- one-page list of deliverables closing out the projected
+% temperature-attributable burden work (2022-2050), with a one-paragraph summary of the
+% work. Valuation is a separate line of work and is not covered. Written December 2026.
+% Versions shared outside the team are kept beside this file as
+% deliverables-YYYY-MM-DD.pdf, matching the \date line; do not overwrite one.
+% Build: plain pdflatex (emacs, emacs-r container) or xelatex (bittensor-ubuntu), run
+% twice. wbreport.cls and wbcolors.sty in this directory are symlinks to
+% ~/code/oz-templates/, and the logo is set by absolute path below. No bibliography step.
+% Numbers are quoted from the working report (docs/reports/multimodel-2026-11/) and the
+% final-pass review (docs/reviews/final-pass-review-2026-11-23.org).
+\documentclass[11pt]{wbreport}
+\wblogo{/var/home/aoz/code/oz-templates/assets/wbg-logo.png}
+\geometry{margin=0.9in,headheight=14pt,headsep=16pt}
+
+\doctype{Deliverables}
+\shorttitle{Projected Burden, 2022--2050: Deliverables}
+\title{Projected Mortality Attributable to Non-Optimal Temperature, 2022--2050: Deliverables}
+\author{Aaron Osgood-Zimmerman}
+\affiliation{OZ Labs}
+\preparedfor{the World Bank Global Climate-Health Program}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+
+\section{Summary of the work}
+
+We projected deaths and years of life lost attributable to heat and to cold in 204 countries and territories from 2022 to 2050, under four climate scenarios (SSP1-2.6, SSP2-4.5, SSP3-7.0 and SSP5-8.5), following the methods of the Global Burden of Disease (GBD) study: GBD's temperature risk curves for 17 causes of death were applied to daily temperature from 24 climate models (World Bank Climate Change Knowledge Portal), and the resulting shares of deaths attributable to heat and cold were applied to IHME's forecasts of deaths, adjusted to each scenario's temperatures. Every quantity pools 500 uncertainty draws for each climate model (12,000 values) into a mean and 95\%, 80\% and 66\% ranges, by country, World Bank region and income group, decade, cause, age and sex. Under SSP2-4.5, world heat deaths rise from 431,000 per year in 2022--2030 to 730,000 in 2041--2050, and cold deaths from 1.48 to 2.00 million; much of the rise follows population aging and is common to all four scenarios, which by 2041--2050 differ more in the split between heat and cold than in the total. These are projections under fixed risk curves (no adaptation), on IHME's population and mortality forecasts, and the ranges do not cover every source of uncertainty. All results are held in a set of summary tables (the summary database), backed by a compact copy of every model and draw from which new totals with valid ranges can be computed.
+
+\section{Deliverables}
+
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.5em]
+  \item \textbf{Methods summary} (2 pages of text and a page of references; \code{methods-summary-2026-12-01.pdf}). How the projections are made, in four steps: temperature and population, risk and attributable fractions, mortality forecasts and the scenarios, and uncertainty; with the definitions of the measures and the agreement with GBD's published estimates.
+  \item \textbf{Worked example} (7 pages; \code{worked-example-2026-12-01.pdf}). Colombia in 2022 followed through every step, from the temperature of one grid cell on one day to the reported numbers, with the risk curves, the temperature of lowest risk, the attributable fractions, the scenario adjustment and years of life lost.
+  \item \textbf{Guide to the summary tables} (7 pages; \code{summary-tables-guide.pdf}). Every file and column of the summary tables, the codes for causes, ages and groups, how to read means, ranges and differences between scenarios, worked queries in R and Python, the compact copy behind the tables, and what the tables do not contain.
+  \item \textbf{Summary slide deck} (18 slides, including title and section slides; \code{summary-slides.pdf}). For a non-technical audience: the methods in brief, the main results, and the resource the summary database provides.
+\end{enumerate}
+
+\section{Data}
+
+\begin{itemize}[leftmargin=1.5em,itemsep=0.3em]
+  \item \textbf{Summary tables} (about 2 GB of compressed CSV files), described in the guide above.
+  \item \textbf{Compact copy} of every climate model and draw (69.7 GB), from which the full output (about 10 TB) rebuilds exactly; needed for any new grouping and for valuation.
+\end{itemize}
+Both are currently held in the production computing environment, with a review copy of the tables at OZ Labs. Where they will be hosted is still to be decided.
+
+\section{Also available, not part of this set}
+
+A working report (33 pages) gives every result in detail, with the sensitivity to the choice of climate models, the comparison with GBD's historical estimates and country tables. Valuation of the burden in monetary terms is separate work and is not covered here.
+
+\end{document}

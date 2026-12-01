@@ -1,0 +1,154 @@
+final tables: /var/home/aoz/data/wb-temp-attr-projections/review/final-pass-2026-11-22/output/final_tables 
+
+                                          dir n_files total_mb
+                                       <char>   <int>    <num>
+ 1:                             annual.csv.gz       1      8.4
+ 2:                                asr.csv.gz       1     79.6
+ 3:                           crossing.csv.gz       1      0.0
+ 4: historical_as_delivered_2026-11-22.csv.gz       1      0.1
+ 5:                         historical.csv.gz       1      0.2
+ 6:                                      main     217   1886.5
+ 7:                                     parts     868    298.6
+ 8:                              run_info.txt       1      0.0
+ 9:                        temperature.csv.gz       1      1.0
+10:                                 units.csv       1      0.0
+11:                            vetting.csv.gz       1      0.7
+
+units.csv:
+                    unit unit_type n_locations                  name
+                  <char>    <char>       <int>                <char>
+1:                 World     group         204                 World
+2: Low and middle income     group         130 Low and middle income
+3:           High income     group          74           High income
+        status
+        <char>
+1: ok 90.3 min
+2: ok 67.3 min
+3: ok 40.8 min
+     unit unit_type n_locations                                  name
+   <char>    <char>       <int>                                <char>
+1:      6  location           1                                 China
+2:      7  location           1 Democratic People's Republic of Korea
+3:      8  location           1                                Taiwan
+       status
+       <char>
+1: ok 8.6 min
+2: ok 8.6 min
+3: ok 8.4 min
+                                                 unit n_locations
+                                               <char>       <int>
+ 1:                                             World         204
+ 2:                             Low and middle income         130
+ 3:                                       High income          74
+ 4:                               Upper middle income          58
+ 5:                             Europe & Central Asia          52
+ 6:                                Sub-Saharan Africa          48
+ 7:                               Lower middle income          47
+ 8:                               East Asia & Pacific          37
+ 9:                         Latin America & Caribbean          35
+10:                                        Low income          25
+11: Middle East, North Africa, Afghanistan & Pakistan          23
+12:                                        South Asia           6
+13:                                     North America           3
+
+main file names (first 3 of each type):
+[1] "group_East_Asia_Pacific.csv.gz"   "group_Europe_Central_Asia.csv.gz"
+[3] "group_High_income.csv.gz"        
+[1] "location_10.csv.gz"  "location_101.csv.gz" "location_102.csv.gz"
+
+main/group_World rows: 139392  columns: source, scenario, unit_type, unit, period, cause, age, sex, measure, metric, n_years, n_models, n_draws, mean, lower95, upper95, lower80, upper80, lower66, upper66, pop, ihme_deaths, diff_mean, diff_lower95, diff_upper95, diff_lower80, diff_upper80, diff_lower66, diff_upper66 
+ihme_deaths identical across scenarios (World, all, all, both)?  TRUE 
+diff_mean empty for ssp245?  TRUE 
+n_years by period:
+      period n_years
+      <char>   <int>
+1: 2022-2030       9
+2: 2031-2040      10
+3: 2041-2050      10
+4: 2022-2050      29
+ihme_deaths same for deaths and yll rows?  TRUE 
+
+Example 1, Sub-Saharan Africa, a65plus, both, all causes, deaths_heat, 2041-2050:
+   scenario    mean lower95 upper95 diff_mean diff_lower95 diff_upper95
+     <char>   <num>   <num>   <num>     <num>        <num>        <num>
+1:   ssp245 45999.7 27480.8 69392.3        NA           NA           NA
+2:   ssp126 43439.1 26348.6 65179.9  -2560.58    -7728.920      2701.39
+3:   ssp370 48289.3 28557.2 74739.1   2289.64    -1674.220      9879.38
+4:   ssp585 50657.2 29702.6 77477.4   4657.52     -702.041     11895.50
+         pop     rate
+       <num>    <num>
+1: 101370000 45.37802
+2: 101370000 42.85203
+3: 101370000 47.63668
+4: 101370000 49.97258
+
+units row for India:
+     unit unit_type n_locations   name     status
+   <char>    <char>       <int> <char>     <char>
+1:    163  location           1  India ok 8.9 min
+Example 2, India, all, all, both, deaths_heat, 2041-2050:
+   scenario   mean lower95 upper95 diff_mean diff_lower95 diff_upper95
+     <char>  <num>   <num>   <num>     <num>        <num>        <num>
+1:   ssp245 231555  146386  359901        NA           NA           NA
+2:   ssp126 225338  143792  344715  -6217.38    -49888.70      26631.8
+3:   ssp370 226724  139675  358169  -4831.05    -44153.80      22602.1
+4:   ssp585 255064  154229  417030  23509.00     -5402.33      80205.6
+
+annual rows: 151032  columns: source, scenario, unit_type, unit, year, measure, metric, n_models, n_draws, mean, lower95, upper95, lower80, upper80, lower66, upper66, pop, ihme_deaths, diff_mean, diff_lower95, diff_upper95, diff_lower80, diff_upper80, diff_lower66, diff_upper66 
+asr rows: 1374912  columns: source, scenario, unit_type, unit, period, sex, cause, measure, metric, mean, lower95, upper95, lower80, upper80, lower66, upper66, diff_mean, diff_lower95, diff_upper95, diff_lower80, diff_upper80, diff_lower66, diff_upper66 
+Example 3, Colombia ASR cold, female, all causes, SSP2-4.5:
+      period    mean lower95 upper95
+      <char>   <num>   <num>   <num>
+1: 2022-2030 6.85174 5.42646 8.31599
+2: 2031-2040 5.89951 4.55181 7.45674
+3: 2041-2050 5.15083 3.66353 7.02136
+4: 2022-2050 5.77309 4.41171 7.37384
+
+historical rows: 7596  columns: source, scenario, unit_type, unit, name, location_id, period, cause, age, sex, measure, metric, mean, lower95, upper95, lower80, upper80, lower66, upper66 
+   unit_type     metric     n with_interval
+      <char>     <char> <int>         <int>
+1:     group      count   117             9
+2:     group rate_crude   117             9
+3:     group    percent     9             9
+4:     group   rate_asr     9             9
+5:  location      count  1836          1836
+6:  location    percent  1836          1836
+7:  location   rate_asr  1836          1836
+8:  location rate_crude  1836          1836
+           source   scenario unit_type   unit   name location_id period  cause
+           <char>     <char>    <char> <char> <char>       <int>  <int> <char>
+1: GBD 2019 round historical     group  World  World           1   2019    all
+2: GBD 2019 round historical     group  World  World           1   2019    all
+3: GBD 2019 round historical     group  World  World           1   2019    all
+      age    sex       measure metric      mean   lower95   upper95 lower80
+   <char> <char>        <char> <char>     <num>     <num>     <num>  <lgcl>
+1:    all   both   deaths_cold  count 1332909.8 1182563.1 1451842.4      NA
+2:    all   both   deaths_heat  count  357470.9  289381.2  430976.8      NA
+3:    all   both deaths_nonopt  count 1682256.3 1511506.0 1822938.9      NA
+   upper80 lower66 upper66
+    <lgcl>  <lgcl>  <lgcl>
+1:      NA      NA      NA
+2:      NA      NA      NA
+3:      NA      NA      NA
+
+vetting rows: 20832  columns: source, scenario, unit_type, unit, period, measure, model_min, model_max, between_share, af_mean, af_lower95, af_upper95, af_lower80, af_upper80, af_lower66, af_upper66, heat_above_cold_share, models_above_ref 
+crossing rows: 868  columns: unit_type, unit, scenario, first_year, last_year, share_above_at_start, share_crossing_within, share_below_at_end, median_crossing_year 
+crossing: rows where shares sum above 1: 367 
+temperature rows: 84864  models: 27  scenarios: ssp126,ssp245,ssp370,ssp585  years: 2022,2030,2040,2050 
+   scenario n_models
+     <char>    <int>
+1:   ssp126       26
+2:   ssp245       27
+3:   ssp370       24
+4:   ssp585       27
+
+run_info.txt:
+created 2026-11-22T13:01:34
+compact copy: /data/HEAT/Burkart/FHS/2026-climate-health-burden-projections/output/compact (204 locations)
+reference: ssp245; targets: ssp126,ssp370,ssp585
+common climate models (24): access-cm2-r1i1p1f1,access-esm1-5-r1i1p1f1,bcc-csm2-mr-r1i1p1f1,canesm5-r1i1p1f1,cmcc-esm2-r1i1p1f1,cnrm-cm6-1-r1i1p1f2,cnrm-esm2-1-r1i1p1f2,ec-earth3-r1i1p1f1,ec-earth3-veg-lr-r1i1p1f1,fgoals-g3-r3i1p1f1,gfdl-esm4-r1i1p1f1,giss-e2-1-g-r1i1p1f2,inm-cm4-8-r1i1p1f1,inm-cm5-0-r1i1p1f1,ipsl-cm6a-lr-r1i1p1f1,kace-1-0-g-r1i1p1f1,miroc-es2l-r1i1p1f2,miroc6-r1i1p1f1,mpi-esm1-2-hr-r1i1p1f1,mpi-esm1-2-lr-r1i1p1f1,mri-esm2-0-r1i1p1f1,noresm2-lm-r1i1p1f1,noresm2-mm-r1i1p1f1,ukesm1-0-ll-r1i1p1f2
+draws per model: 500; periods: 2022-2030,2031-2040,2041-2050,2022-2050
+population: output/final-summary-pass-2026-11/inputs/population.csv; standard population: output/final-summary-pass-2026-11/inputs/std_pop.csv; life tables: /data/HEAT/Burkart/FHS/2026-climate-health-burden-projections/data/lifetables
+intervals: 95,80,66; quantiles via stats::quantile (type 7)
+units: 217 ok, 0 skipped, 0 errors
+    

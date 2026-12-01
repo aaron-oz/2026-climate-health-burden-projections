@@ -1,0 +1,89 @@
+World, SSP2-4.5, deaths per year (mean, 95%):
+      period     measure    mean lower95 upper95 rate_mean
+      <char>      <char>   <num>   <num>   <num>     <num>
+1: 2022-2030 deaths_cold 1483670 1302680 1661330 18.058499
+2: 2022-2030 deaths_heat  431244  328460  570407  5.248889
+3: 2031-2040 deaths_cold 1740380 1473030 2020120 19.790066
+4: 2031-2040 deaths_heat  550839  401464  763498  6.263655
+5: 2041-2050 deaths_cold 1998940 1602800 2423910 21.631466
+6: 2041-2050 deaths_heat  729507  499063 1074360  7.894337
+
+World, SSP2-4.5, age-standardized rates:
+      period     measure     rate             kind
+      <char>      <char>    <num>           <char>
+1: 2022-2030 deaths_heat  4.69358 Age-standardized
+2: 2022-2030 deaths_cold 15.59110 Age-standardized
+3: 2031-2040 deaths_heat  4.69524 Age-standardized
+4: 2031-2040 deaths_cold 13.14480 Age-standardized
+5: 2041-2050 deaths_heat  4.97505 Age-standardized
+6: 2041-2050 deaths_cold 11.29830 Age-standardized
+
+World, 2041-2050, difference from SSP2-4.5:
+   scenario       measure     ratio diff_mean diff_lower95 diff_upper95
+     <char>        <char>     <num>     <num>        <num>        <num>
+1:   ssp126   deaths_cold 1.0033618   6724.79     -61797.7      57260.5
+2:   ssp126   deaths_heat 0.9638687 -26357.50    -106815.0      36835.5
+3:   ssp126 deaths_nonopt 0.9928054 -19632.70     -76955.7      27715.6
+4:   ssp370   deaths_cold 1.0039171   7837.61     -53872.0      50422.8
+5:   ssp370   deaths_heat 1.0079643   5810.45     -82063.9      86069.3
+6:   ssp370 deaths_nonopt 1.0050029  13648.10     -42317.3      64656.8
+7:   ssp585   deaths_cold 0.9758972 -48176.20    -106725.0     -16803.6
+8:   ssp585   deaths_heat 1.1267171  92441.80      24344.4     206886.0
+9:   ssp585 deaths_nonopt 1.0162254  44265.60     -14239.0     141455.0
+   models_above_ref
+              <int>
+1:               13
+2:                7
+3:                5
+4:               16
+5:               13
+6:               19
+7:                0
+8:               24
+9:               21
+
+Regions, SSP2-4.5, 2041-2050, crude rates:
+Key: <unit>
+                                                 unit     measure rate_mean
+                                               <char>      <char>     <num>
+ 1:                               East Asia & Pacific deaths_cold 39.287875
+ 2:                               East Asia & Pacific deaths_heat  8.619835
+ 3:                             Europe & Central Asia deaths_cold 49.618550
+ 4:                             Europe & Central Asia deaths_heat  2.242572
+ 5:                         Latin America & Caribbean deaths_cold 14.310326
+ 6:                         Latin America & Caribbean deaths_heat  4.040154
+ 7: Middle East, North Africa, Afghanistan & Pakistan deaths_cold 18.185536
+ 8: Middle East, North Africa, Afghanistan & Pakistan deaths_heat 11.210793
+ 9:                                     North America deaths_cold 38.342614
+10:                                     North America deaths_heat  4.140856
+11:                                        South Asia deaths_cold  7.112646
+12:                                        South Asia deaths_heat 14.054437
+13:                                Sub-Saharan Africa deaths_cold  2.558807
+14:                                Sub-Saharan Africa deaths_heat  4.604507
+    rate_lower95 rate_upper95     mean
+           <num>        <num>    <num>
+ 1:    30.895330    48.151515 920621.0
+ 2:     5.568500    14.077763 201986.0
+ 3:    40.124686    59.008328 457162.0
+ 4:     1.301564     3.637368  20662.9
+ 5:    11.041667    18.107043 105988.0
+ 6:     2.408728     6.557572  29923.5
+ 7:    13.565405    23.939237 179213.0
+ 8:     7.378002    16.617756 110479.0
+ 9:    30.429889    45.113342 154311.0
+10:     2.711621     6.262346  16665.9
+11:     4.006701    10.538625 129926.0
+12:     8.898062    21.737076 256731.0
+13:     1.921950     3.292100  51714.6
+14:     2.803634     7.067867  93058.3
+
+World, SSP2-4.5, share of deaths at ages 65+:
+Key: <period, measure>
+      period     measure     s65     all   share65
+      <char>      <char>   <num>   <num>     <num>
+1: 2022-2030 deaths_cold 1298973 1483670 0.8755134
+2: 2022-2030 deaths_heat  253424  431244 0.5876580
+3: 2031-2040 deaths_cold 1575354 1740380 0.9051782
+4: 2031-2040 deaths_heat  359985  550839 0.6535213
+5: 2041-2050 deaths_cold 1853046 1998940 0.9270143
+6: 2041-2050 deaths_heat  522143  729507 0.7157478

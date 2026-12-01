@@ -1,0 +1,287 @@
+% summary-slides.tex -- close-out summary deck for the projected temperature-attributable
+% burden work, 2022-2050, for a non-technical audience: methods in brief, main results,
+% and the summary database. Written December 2026.
+% Versions shared outside the team are kept beside this file as
+% summary-slides-YYYY-MM-DD.pdf, matching the \date line; do not overwrite one.
+% Build: xelatex (bittensor-ubuntu) or plain pdflatex (emacs, emacs-r container), run
+% twice for the frame count. beamerthemewbg.sty and wbcolors.sty in this directory are
+% symlinks to ~/code/oz-templates/, and the logo is set by absolute path below, so no
+% TEXINPUTS setting is needed.
+% Figures in figures/ come from output/closeout-deck-2026-12/make_deck_figures.R (final
+% summary tables of 2026-11-22); the numbers it prints are in figures/deck_numbers.txt.
+% Every other number on these slides is quoted from the working report
+% (docs/reports/multimodel-2026-11/multimodel-summary.tex) or the final-pass review
+% (docs/reviews/final-pass-review-2026-11-23.org). Do not edit the figures by hand.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{wbg}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{array}
+
+\wblogo{/var/home/aoz/code/oz-templates/assets/wbg-logo.png}
+\doctype{Summary}
+\footcenter{Heat and cold deaths, 2022--2050}
+
+\title{Heat and Cold Deaths Under Four Climate Scenarios, 2022--2050}
+\subtitle{How the estimates were made, what they show, and the summary database}
+\author{Aaron Osgood-Zimmerman}
+\affiliation{OZ Labs, prepared for the World Bank Global Climate-Health Program}
+\date{December 1, 2026}
+
+\newcommand{\hl}[1]{\textbf{#1}}
+
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{What we set out to estimate}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \wblabel{The question}
+      How many deaths each year may be attributable to heat and to cold between 2022 and 2050, under four climate scenarios, and how sure can we be?
+
+      \vskip0.8em
+      \wblabel{Scope}
+      \begin{itemize}
+        \item 204 countries and territories, plus World Bank regions and income groups
+        \item 2022--2050, reported as yearly averages for each decade
+        \item 17 causes of death affected by temperature (heart and lung disease, stroke, diabetes, kidney disease, injuries)
+        \item Deaths and years of life lost
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \wblabel{The four scenarios}
+      \small
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        Scenario & Emissions path \\
+        \midrule
+        SSP1-2.6 & Low \\
+        SSP2-4.5 & Middle (the reference) \\
+        SSP3-7.0 & High \\
+        SSP5-8.5 & Highest \\
+        \bottomrule
+      \end{tabular}
+
+      \vskip0.6em
+      \footnotesize\color{wbinksoft}
+      SSP: Shared Socioeconomic Pathway, the standard climate scenarios. Population and all other health trends are the same in every scenario, so differences between scenarios come from temperature alone.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\wbsection{How the estimates were made}
+
+\begin{frame}{Four steps, repeated 12,000 times}
+  \begin{center}
+  \begin{tikzpicture}[
+      box/.style={draw=wbblue, line width=0.6pt, rounded corners=2pt, align=left, text width=2.78cm, minimum height=2.35cm, inner sep=5pt, font=\footnotesize, anchor=north},
+      num/.style={font=\small\bfseries, text=wbnavy, anchor=south west},
+      arr/.style={-{Stealth[length=5pt]}, line width=0.7pt, color=wbbright}]
+    \node[box] (a) at (0,0) {\textbf{Daily temperature}\\[2pt] for every place on a fine grid, from 24 climate models, for each scenario};
+    \node[box, right=0.4cm of a.north east, anchor=north west] (b) {\textbf{Risk of death}\\[2pt] on each day, for each cause, from the Global Burden of Disease (GBD) study's published temperature curves};
+    \node[box, right=0.4cm of b.north east, anchor=north west] (c) {\textbf{Deaths due to heat and cold}\\[2pt] the share of each cause's deaths due to temperature, applied to IHME's forecast of deaths};
+    \node[box, right=0.4cm of c.north east, anchor=north west] (d) {\textbf{Uncertainty}\\[2pt] 500 versions of the curves and forecast for each of the 24 models, pooled into one average and a range};
+    \foreach \n/\k in {a/1,b/2,c/3,d/4} \node[num] at (\n.north west) {\k};
+    \draw[arr] (a.east) -- (b.west); \draw[arr] (b.east) -- (c.west); \draw[arr] (c.east) -- (d.west);
+  \end{tikzpicture}
+  \end{center}
+  \vskip0.4em
+  \small
+  The method follows the Global Burden of Disease study of the Institute for Health Metrics and Evaluation (IHME). Temperature comes from the World Bank Climate Change Knowledge Portal, and the death forecasts from IHME's forecasts to 2050, adjusted to each scenario's temperatures.
+
+  \vskip0.4em
+  {\footnotesize\color{wbinksoft}Details: the two-page methods summary, and the worked example that follows one country (Colombia, 2022) through every step.}
+\end{frame}
+
+\begin{frame}{How to read the numbers}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \wblabel{Each number is}
+      \begin{itemize}
+        \item an \hl{average per year} over a decade (2022--2030, 2031--2040, 2041--2050) or over 2022--2050;
+        \item a \hl{mean} with a \hl{95\% range}, the middle 95\% of the 12,000 pooled values (80\% and 66\% ranges are in the tables);
+        \item deaths \hl{attributable} to heat or cold: deaths that would not have occurred had every day been at the temperature of lowest risk.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{alertblock}{What the numbers are not}
+        \begin{itemize}
+          \item Not forecasts: today's temperature risks are applied to forecast populations, so no adaptation is assumed (air conditioning, health systems, acclimatization).
+          \item The ranges cover climate models, risk curves and the death forecast, not every source of uncertainty.
+          \item They stop at 2050, before the scenarios diverge most.
+        \end{itemize}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\wbsection{Main results}
+
+\begin{frame}{Heat and cold deaths both rise; cold stays larger}
+  \framesubtitle{World, deaths per year, reference scenario (SSP2-4.5): mean and 95\% range}
+  \centering
+  \includegraphics{figures/deck_world_decades.pdf}
+
+  \vskip0.2em
+  \raggedright\small
+  From 2022--2030 to 2041--2050, heat deaths rise from 431,000 to 730,000 per year and cold deaths from 1.48 to 2.00 million. The same rise appears in all four scenarios.
+\end{frame}
+
+\begin{frame}{Much of the rise follows an older, larger population}
+  \framesubtitle{World, deaths per 100,000 people per year, SSP2-4.5: as counted, and with ages held fixed}
+  \centering
+  \includegraphics{figures/deck_crude_vs_asr.pdf}
+
+  \vskip0.2em
+  \raggedright\small
+  With the age structure held fixed (age-standardized), the heat death rate rises by only 6\% and the cold rate falls by 28\%. This suggests that much of the rise would occur even without further warming.
+\end{frame}
+
+\begin{frame}{SSP5-8.5 by 2050: more heat, less cold, similar total}
+  \framesubtitle{World, 2041--2050, deaths per year compared with SSP2-4.5: mean and 95\% range}
+  \centering
+  \includegraphics{figures/deck_scenario_diff.pdf}
+
+  \vskip0.2em
+  \raggedright\small
+  Under SSP5-8.5, heat deaths are higher by 92,000 per year (95\% range 24,000 to 207,000) and cold deaths lower by 48,000; the total is higher by 44,000, with a range that includes zero. SSP1-2.6 and SSP3-7.0 cannot be told apart from SSP2-4.5. The scenarios are only about 0.5\textdegree C apart by 2050.
+\end{frame}
+
+\begin{frame}{Where heat and cold deaths are highest, by region}
+  \framesubtitle{World Bank regions, deaths per 100,000 people per year, SSP2-4.5, 2041--2050: mean and 95\% range}
+  \centering
+  \includegraphics{figures/deck_regions.pdf}
+
+  \vskip0.2em
+  \raggedright\small
+  Heat rates are highest in South Asia and the Middle East; cold rates in Europe, East Asia and North America. Low- and middle-income countries hold 92\% of world heat deaths.
+\end{frame}
+
+\begin{frame}{Country patterns, and two cautions}
+  \framesubtitle{Deaths per 100,000 people per year by country, SSP2-4.5, 2041--2050 (mean only)}
+  \centering
+  \includegraphics[width=5.1in]{figures/deck_maps.png}
+
+  \raggedright\small
+  India accounts for 32\% of world heat deaths in 2041--2050, and China for 40\% of cold deaths.
+
+  \vskip0.15em
+  {\footnotesize\color{wbinksoft}\textbf{Cautions.} Gulf states' high heat rates rest on IHME's forecast of fast growth in deaths and older residents there. Haiti's and Honduras's totals are unstable, because of rare disaster-scale values in the death forecast.\par}
+\end{frame}
+
+\begin{frame}{Years of life lost, and who is affected}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \wblabel{Years of life lost (YLLs)}
+      Each death weighted by the years the person could have expected to live. SSP2-4.5, 2041--2050:
+      \begin{itemize}
+        \item heat: 12.8 million YLLs per year (95\% range 8.7 to 18.9 million);
+        \item cold: 23.8 million (18.9 to 29.4 million).
+      \end{itemize}
+      Heat is a larger share of YLLs (35\%) than of deaths (27\%), because heat deaths include more younger people.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \wblabel{Age}
+      \begin{itemize}
+        \item People aged 65 and over: 72\% of heat deaths and 93\% of cold deaths in 2041--2050.
+        \item Working ages (15--64): 26\% of heat deaths in 2041--2050 but 48\% of heat YLLs.
+        \item Under 5: heat deaths fall from 21,000 to 11,000 per year, with falling child mortality.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vskip0.3em
+  {\footnotesize\color{wbinksoft}The finer the breakdown, the wider the range: for a single cause in a single country under SSP5-8.5, the 95\% range of heat deaths includes zero in about 60\% of cases. Country totals are much firmer.}
+\end{frame}
+
+\wbsection{The summary database}
+
+\begin{frame}{What the summary database holds}
+  \framesubtitle{One set of tables, computed from every model and draw in a single final pass}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.74\linewidth}@{}}
+        \toprule
+        Places & 204 countries and territories; World; 4 income groups; low- and middle-income; 7 regions \\[2pt]
+        Scenarios & all four, and each one's difference from SSP2-4.5 \\[2pt]
+        Time & three decades and 2022--2050; single years for overall totals \\[2pt]
+        Measures & deaths and years of life lost, from heat, cold and both \\[2pt]
+        Breakdowns & 17 causes, 4 cause groups; 17 age groups, 4 broad ages; sex \\[2pt]
+        Statistics & mean, and 95\%, 80\% and 66\% ranges \\[2pt]
+        Also & population; age-standardized rates; GBD estimates for 1990, 2010, 2019 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \wblabel{In practice}
+      \begin{itemize}
+        \item Compressed CSV files, about 2 GB, one main file per country or group.
+        \item Shared columns, so tables stack and filter together.
+        \item A guide describes every file and column.
+      \end{itemize}
+      \vskip0.4em
+      \wblabel{Behind the tables}
+      A compact copy of every model and draw (70 GB), from which the full original output (about 10 TB) can be rebuilt exactly.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Questions the database answers directly}
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{0.15em}
+    \item \hl{How many heat deaths among people aged 65 and over in Sub-Saharan Africa under SSP5-8.5 in 2041--2050, with a range?}\\ One row of the Sub-Saharan Africa table.
+    \item \hl{How much higher are heat deaths in India under SSP5-8.5 than under SSP2-4.5?}\\ The difference columns, with a range computed model by model and draw by draw.
+    \item \hl{Is the cold death rate for women in a country falling once aging is removed?}\\ The age-standardized rate table.
+    \item \hl{How do the projections compare with GBD's published estimates for 2019?}\\ The historical table, which shares the same columns.
+    \item \hl{How does the world total move from year to year?}\\ The annual table (useful to illustrate variability; decades are the recommended unit).
+  \end{itemize}
+  \begin{alertblock}{One limit}
+    Ranges cannot be added across rows or tables (for example, summing countries by hand). Ranges for new groupings, or for monetary values, must be computed from the compact copy, draw by draw.
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{How the numbers were checked}
+  \begin{itemize}
+    \item The compact copy was checked against every one of the 615,264 original result files: it rebuilds each to within a relative $1.8\times10^{-7}$.
+    \item The same totals were computed earlier by a separate route with independent code. The two agree to within a relative $5.1\times10^{-6}$ for every country, group, decade, scenario and measure.
+    \item Countries add up to their groups, and causes and ages to their totals, to within the rounding of the tables.
+    \item In 2022, the first projected year, our world total is 1.07 times GBD's own estimate for 2019, and the country totals fall inside GBD's 95\% range in 178 of 204 countries.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Deliverables, and what comes next}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \wblabel{Delivered}
+      \begin{itemize}
+        \item Methods summary (two pages and references)
+        \item Worked example: Colombia, 2022, step by step
+        \item Guide to the summary tables
+        \item This summary deck
+        \item The summary tables, and the compact copy of every model and draw
+      \end{itemize}
+      {\footnotesize\color{wbinksoft}A longer working report (33 pages) with every result above in detail is available on request.\par}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \wblabel{Next, as separate work}
+      \begin{itemize}
+        \item \hl{Valuation:} putting a monetary value on these deaths and years of life lost, computed draw by draw from the compact copy so that the ranges remain valid.
+        \item \hl{Hosting:} where the tables and the compact copy will be kept and shared is still to be decided.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]
+  \vfill
+  {\usebeamerfont{title}\color{wbnavy}Thank you\par}
+  \vskip0.6em
+  {\color{wbbright}\rule{0.16\textwidth}{2.2pt}}\par
+  \vskip0.8em
+  {\small\color{wbinksoft}Aaron Osgood-Zimmerman, OZ Labs \quad aaron@ozlabs.tech\par}
+  \vfill
+\end{frame}
+
+\end{document}
