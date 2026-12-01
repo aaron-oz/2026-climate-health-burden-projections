@@ -1,8 +1,9 @@
 % multimodel-summary.tex -- multi-model summary of heat and cold burden under four
 % climate scenarios, 2022-2050, written November 2026.
 % Build: plain pdflatex (emacs, emacs-r container) or xelatex (bittensor-ubuntu), run
-% twice. ozreport.cls, ozcolors.sty and ozfonts.sty in this directory are symlinks to
-% ~/code/oz-templates/, and the logo is set by absolute path below, so no TEXINPUTS
+% twice. wbreport.cls and wbcolors.sty in this directory are symlinks to
+% ~/code/oz-templates/ (World Bank styled class), and the logo is set by absolute path
+% below, so no TEXINPUTS
 % setting is needed. References are typed in the thebibliography environment, so no
 % biber step is needed.
 % Tables in tex-tables/ and figures in figures/ are generated from the final summary
@@ -10,11 +11,11 @@
 % final_to_tidy.R, then make_report_tables.R and make_figures.R. Numbers quoted in the
 % prose are in output/report-multimodel-2026-11/numbers_for_prose_final.txt
 % (prose_numbers_final.R). Do not edit the tables or figures by hand.
-\documentclass[11pt]{ozreport}
+\documentclass[11pt]{wbreport}
 \usepackage{longtable}
 \usepackage{lscape}
 \usepackage{array}
-\renewcommand{\ozdocmark}{/var/home/aoz/code/oz-templates/assets/ozlabs-seed-logo.pdf}
+\wblogo{/var/home/aoz/code/oz-templates/assets/wbg-logo.png}
 \newsavebox{\oztabbox}
 % Full size if the table fits the text width, shrunk to fit if it does not.
 \newcommand{\widetab}[1]{\begin{lrbox}{\oztabbox}\small\input{tex-tables/#1}\end{lrbox}\ifdim\wd\oztabbox>\textwidth\resizebox{\textwidth}{!}{\usebox{\oztabbox}}\else\usebox{\oztabbox}\fi}
@@ -22,7 +23,9 @@
 \doctype{Working Report}
 \shorttitle{Multi-Model Summary, 2022--2050}
 \title{Heat and Cold Deaths Under Four Climate Scenarios, 2022--2050: A Multi-Model Summary}
-\author{Aaron Osgood-Zimmerman \quad\textperiodcentered\quad OZ Labs, for the World Bank}
+\author{Aaron Osgood-Zimmerman}
+\affiliation{OZ Labs}
+\preparedfor{the World Bank Global Climate-Health Program}
 \date{November 23, 2026}
 
 \begin{document}
@@ -62,7 +65,7 @@ where both PAFs come from our own calculation with the same climate model and dr
 
 Each number in this report is computed from 12,000 values: the 24 climate models that provide all four scenarios, crossed with 500 uncertainty draws. Draw $d$ pairs the $d$-th draw of the exposure-response curves, with its own TMREL, with the $d$-th draw of IHME's mortality forecast, and the same index is used in every country, year, cause and scenario. An interval is taken from the quantiles of the pool of 12,000 values, so disagreement between climate models is part of it, and each model carries equal weight. Reported intervals are 95\% (the GBD convention), 80\%, and 66\% (the range the Intergovernmental Panel on Climate Change calls ``likely''). Sums over locations or years are taken within a draw and model before pooling, and a difference between scenarios is taken draw by draw within a model before pooling, so that the uncertainty shared by the two scenarios does not enter the difference. The decades are 2022--2030 (nine years), 2031--2040 and 2041--2050, the whole period 2022--2050 is reported as well, and every value is an average per year.
 
-The 24 models are not 24 independent results. Several share code and history (two EC-Earth, two MPI, two NorESM, two INM, two CNRM, two MIROC, and the HadGEM and UKESM family). Pooled intervals treat the models as a sample, and we would not read them as probabilities in any strict sense.
+The 24 models are not 24 independent results. Several share code and history (two EC-Earth, two MPI, two NorESM, two INM, two CNRM, two MIROC, and the HadGEM and UKESM family), so a family of related models carries more combined weight in the pool than a single independent model does. The pooled intervals describe the spread across these climate models and draws, not probabilities over possible future climates.
 
 \subsection{Measures}
 
@@ -70,6 +73,7 @@ Rates are deaths per 100,000 people per year, with population taken from the mea
 
 Countries are grouped by the World Bank's income groups and regions from its classification file of October 8, 2026~\cite{wbclass}, applied to all years: 74 high-income, 58 upper-middle-income, 47 lower-middle-income and 25 low-income countries and territories, and the seven World Bank regions. Cook Islands, Niue and Tokelau are not in that file, and we give them the income group and region of New Zealand, of which the World Bank's boundary files list them as territories. Values in the tables are stored to six significant figures.
 
+\clearpage
 \section{Results}\label{sec:results}
 
 \subsection{How many deaths, and how do they change over time?}
@@ -268,7 +272,7 @@ The GBD round whose method we implement published deaths attributable to heat an
 \widetab{tab_historical.tex}
 \end{table}
 
-The later GBD 2023 round revised heat deaths upward, especially in hot countries, and against its estimates for 2022~\cite{gbd2023results} our heat deaths are 0.68 to 0.77 times GBD's and our cold deaths 0.93 to 0.98 times. These ratios are consistent with GBD's own revisions between rounds, which are concentrated in hot countries (factors of 1.3 to 2.3 for Sudan, Niger, Kuwait and India). Since our calculation follows the earlier round's method, we regard the 2019-round estimates as the appropriate historical reference for these projections, and the full tables carry them alongside the projections.
+The full tables carry these GBD 2019-round estimates alongside the projections, so that the two can be read together.
 
 \section{How the numbers were checked}\label{sec:checks}
 
@@ -296,7 +300,6 @@ Some questions remain open. The SSP3-7.0 result in parts of Western and Central 
 \bibitem{wbclass} World Bank. Country and lending groups, classification file of October 8, 2026.
 \bibitem{ihme2021temp} Global Burden of Disease Collaborative Network. Mortality Burden Attributable to Non-Optimal Temperature 1990--2019. Seattle: IHME; 2021. doi:10.6069/7QWW-PF74.
 \bibitem{gbd2019pop} Global Burden of Disease Collaborative Network. Global Burden of Disease Study 2019 (GBD 2019) Population Estimates 1950--2019. Seattle: IHME; 2020. doi:10.6069/7EGY-0354.
-\bibitem{gbd2023results} GBD Collaborative Network. GBD 2023 Results. Seattle: IHME; 2024.
 \end{thebibliography}
 
 \appendix
