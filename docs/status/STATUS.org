@@ -6,24 +6,34 @@ place by /end-session or /handoff and points to that line's latest dated
 status doc in this directory. Git history holds older versions of this file.
 
 * Active lines of work
-** multimodel-summary
-- Latest status doc: [[file:2026-11-20a-multimodel-summary.org]] (2026-11-20)
-- State: 2026-11-18 meeting decisions recorded; historical comparison and
-  GBD 2019-round historical table done; final-pass code (stage A compact
-  copy, stage B tables) written, tested and merged (db73046); Aaron emailed
-  the launch 2026-11-20 and Caspar runs both stages. No valuations in this
-  run; the compact copy is kept for later valuation work.
-- Next agent action: check Caspar's stage A report.txt and manifest.csv
-  before he runs stage B; then run check_against_2026_11.R on the tables.
-- Open Aaron todos: read the methods summary and worked example (blocks
-  merging branch methods-summary); hosting of the compact copy is with
-  Charlie and Caspar (not us, by end of 2026); pull main in his checkout.
-- Still running: the final pass on Caspar's machine (launched 2026-11-20;
-  check by his reply with the stage A report). Nothing on our side.
+** valuation
+- Latest status doc: [[file:2026-12-01a-multimodel-summary.org]] (2026-12-01; see its first agent todo)
+- State: waiting on the valuation code. Patrick's R code values deaths and
+  YLLs in today's and projected dollars (value per statistical life-year
+  fixed or growing); Caspar aims to send it Monday 2026-12-07. We plumb it
+  into Caspar's pipeline on the per-draw compact copy and write the summary
+  code; Caspar runs it and produces the final valuation tables.
+- Next agent action: when the code arrives (target 2026-12-07), turn it
+  around for Caspar: start from global-scripts/util_final_tables.R and
+  util_compact_io.R; intervals on money totals must be computed draw by draw.
+- Open Aaron todos: none specific to this line.
+- Still running: nothing on our side.
 
 * Dormant or closed
+** multimodel-summary
+- Latest status doc: [[file:2026-12-01a-multimodel-summary.org]] (2026-12-01)
+- Dormant since 2026-12-01 (Aaron): final tables reviewed, report revised
+  and on the World Bank class, methods summary and worked example shared as
+  dated copies (2026-12-01). Resume only if someone asks for the full
+  report, by setting its date and saving a dated copy. Open Aaron todos:
+  share the two dated PDFs; get the current disclaimer wording from the
+  team; hosting of the compact copy and tables is Charlie's decision.
 
 * All status docs (newest first)
+- [[file:2026-12-01a-multimodel-summary.org]] 2026-12-01 multimodel-summary:
+  final tables reviewed, report revised and moved to the World Bank class,
+  methods summary and worked example reviewed and shared as dated copies,
+  World Bank slide theme; line dormant; valuation is next (code due 2026-12-07).
 - [[file:2026-11-20a-multimodel-summary.org]] 2026-11-20 multimodel-summary:
   meeting deck and decisions, historical comparison and table, final-pass
   code merged and launched with Caspar; next: check his stage A report.
